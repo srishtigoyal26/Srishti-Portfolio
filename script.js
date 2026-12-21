@@ -552,7 +552,7 @@
     var lastFrameTime = 0;
 
     function getAccentRgb() {
-      return root.getAttribute('data-theme') === 'dark' ? '232, 132, 92' : '180, 70, 31';
+      return root.getAttribute('data-theme') === 'dark' ? '231, 166, 184' : '122, 62, 101';
     }
 
     function targetCount() {
@@ -738,6 +738,8 @@
     var bannerError = document.getElementById('formBannerError');
     var submitBtn = document.getElementById('submitBtn');
     var formSuccess = document.getElementById('formSuccess');
+    var successTitle = document.getElementById('successTitle');
+    var successDesc = document.getElementById('successDesc');
     var mailtoFallbackLink = document.getElementById('mailtoFallbackLink');
 
     function setFieldError(input, errorEl, msg) {
@@ -778,7 +780,10 @@
         setFieldError(messageInput, errorMessage, '');
       }
 
-      if (bannerError) bannerError.hidden = valid;
+      if (bannerError) {
+        bannerError.textContent = 'Please fix the highlighted fields above before sending.';
+        bannerError.hidden = valid;
+      }
       return valid;
     }
 
@@ -804,33 +809,90 @@
       submitBtn.classList.add('is-loading');
       submitBtn.disabled = true;
 
-      var subject = encodeURIComponent('[' + topicInput.value + '] from ' + nameInput.value.trim());
+      var nameVal = nameInput.value.trim();
+      var emailVal = emailInput.value.trim();
+      var topicVal = topicInput.value;
+      var msgVal = messageInput.value.trim();
+
+      var subject = encodeURIComponent('[' + topicVal + '] from ' + nameVal);
       var body = encodeURIComponent(
-        'Hi Srishti,\n\n' +
-          messageInput.value.trim() +
-          '\n\nFrom: ' +
-          nameInput.value.trim() +
-          ' (' +
-          emailInput.value.trim() +
-          ')'
+        'Hi Srishti,\n\n' + msgVal + '\n\nFrom: ' + nameVal + ' (' + emailVal + ')'
       );
       var mailtoHref = 'mailto:srishtigoyal60@gmail.com?subject=' + subject + '&body=' + body;
       if (mailtoFallbackLink) mailtoFallbackLink.href = mailtoHref;
 
-      setTimeout(function () {
-        submitBtn.classList.remove('is-loading');
-        submitBtn.disabled = false;
+      var isLocal = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost' || window.location.protocol === 'file:';
 
-        if (formSuccess) {
-          var svgClone = formSuccess.querySelector('.success-check');
-          if (svgClone) {
-            svgClone.replaceWith(svgClone.cloneNode(true));
+      if (isLocal) {
+        setTimeout(function () {
+          submitBtn.classList.remove('is-loading');
+          submitBtn.disabled = false;
+          if (successTitle) successTitle.textContent = 'Ready to send (local preview)';
+          if (successDesc) {
+            successDesc.innerHTML =
+              'Direct delivery runs on the live HTTPS site. <a href="' + mailtoHref + '">Open email draft</a>.';
           }
-          formSuccess.hidden = false;
-        }
-        contactForm.reset();
-        window.location.href = mailtoHref;
-      }, prefersReducedMotion ? 10 : 320);
+          if (formSuccess) {
+            var svgClone = formSuccess.querySelector('.success-check');
+            if (svgClone) svgClone.replaceWith(svgClone.cloneNode(true));
+            formSuccess.hidden = false;
+          }
+          contactForm.reset();
+        }, prefersReducedMotion ? 10 : 300);
+        return;
+      }
+
+      fetch(contactForm.action, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name: nameVal,
+          email: emailVal,
+          topic: topicVal,
+          message: msgVal,
+          _subject: '[' + topicVal + '] from ' + nameVal,
+          _captcha: 'false'
+        })
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok && (data.success === 'true' || data.success === true), data: data };
+          });
+        })
+        .then(function (result) {
+          submitBtn.classList.remove('is-loading');
+          submitBtn.disabled = false;
+
+          if (!result.ok) {
+            throw new Error('Form delivery not yet activated');
+          }
+
+          if (successTitle) successTitle.textContent = 'Message sent';
+          if (successDesc) {
+            successDesc.innerHTML =
+              'Your note was delivered to Srishti. You can also <a href="' + mailtoHref + '">open an email draft</a>.';
+          }
+          if (formSuccess) {
+            var svgClone = formSuccess.querySelector('.success-check');
+            if (svgClone) svgClone.replaceWith(svgClone.cloneNode(true));
+            formSuccess.hidden = false;
+          }
+          contactForm.reset();
+        })
+        .catch(function () {
+          submitBtn.classList.remove('is-loading');
+          submitBtn.disabled = false;
+          if (bannerError) {
+            bannerError.innerHTML =
+              'Direct web delivery failed or needs activation. Please <a href="' +
+              mailtoHref +
+              '">send via your email app</a> or copy <code>srishtigoyal60@gmail.com</code>.';
+            bannerError.hidden = false;
+          }
+        });
     });
   }
 })();
