@@ -151,33 +151,7 @@
   window.addEventListener('resize', updateActiveNav);
 
   /* ------------------------------------------------------------------------
-     4. Hero Alternating Focus ("Web Development" <-> "Data Analytics")
-     ------------------------------------------------------------------------ */
-  var roleRotator = document.getElementById('roleRotator');
-  if (roleRotator && !prefersReducedMotion) {
-    var words = Array.prototype.slice.call(roleRotator.querySelectorAll('.role-word'));
-    var wordIndex = 0;
-
-    if (words.length > 1) {
-      setInterval(function () {
-        var current = words[wordIndex];
-        var nextIndex = (wordIndex + 1) % words.length;
-        var next = words[nextIndex];
-
-        current.classList.remove('is-active');
-        current.classList.add('is-leaving');
-
-        setTimeout(function () {
-          current.classList.remove('is-leaving');
-          next.classList.add('is-active');
-          wordIndex = nextIndex;
-        }, 240);
-      }, 3200);
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     5. Scroll Reveal (Once) & Skill Chips Stagger
+     4. Scroll Reveal (Once) & Skill Chips Stagger
      ------------------------------------------------------------------------ */
   document.querySelectorAll('.skill-row').forEach(function (row) {
     row.querySelectorAll('.skill-chip').forEach(function (chip, idx) {
@@ -392,27 +366,48 @@
     agri: {
       meta: 'Case Study · November 2026',
       title: 'AI Smart Agriculture Assistant',
-      img: 'assets/projects/agri-assistant.png',
-      alt: 'Live telemetry and farm IoT dashboard of AI Smart Agriculture Assistant',
+      shots: [
+        {
+          src: 'assets/projects/agri-assistant.png',
+          alt: 'Farm IoT cockpit displaying soil moisture, air temperature, humidity, NPK, pH, and solar telemetry',
+          caption: 'Farm IoT Cockpit — Live edge sensor telemetry'
+        },
+        {
+          src: 'assets/projects/agri-recommender.png',
+          alt: 'AI Crop Recommender interface predicting Rice (Paddy) with NPK analysis and fertilizer dosage calculator',
+          caption: 'AI Crop Recommender — NPK & dosage output'
+        },
+        {
+          src: 'assets/projects/agri-irrigation.png',
+          alt: 'Smart Irrigation & Weather view showing moisture threshold control and 3 automated zone valves',
+          caption: 'Smart Irrigation & Weather — Zone valves & ET₀ sync'
+        }
+      ],
       tags: ['Python (FastAPI)', 'JavaScript', 'HTML & CSS', 'SQLite / PostgreSQL', 'Open-Meteo API'],
-      problem: '[ ]',
       solution:
         'Built a full-stack platform with crop recommendation, plant disease scanning, irrigation control, a farm marketplace, live Open-Meteo weather, English/Hindi/Punjabi support, and hashed passwords with TOTP two-factor admin login.',
-      role: '[ ]',
-      learned: '[ ]',
+      repo: 'https://github.com/srishtigoyal26/Ai-smart-Agriculture-Assistant',
       url: 'https://srishtigoyal26.github.io/Ai-smart-Agriculture-Assistant/'
     },
     staffroom: {
       meta: 'Case Study · November 2026',
       title: 'Staff Room — Employee Management System',
-      img: 'assets/projects/staffroom.png',
-      alt: 'Authentication and sign-in screen of Staff Room Employee Management System',
+      shots: [
+        {
+          src: 'assets/projects/staffroom.png',
+          alt: 'Staff Room login screen with email, password toggle, and remember me option',
+          caption: 'Authentication — Log in screen'
+        },
+        {
+          src: 'assets/projects/staffroom-signup.png',
+          alt: 'Staff Room sign-up screen with Full name, Email, Role selector (Employee, HR, Admin), and password validation',
+          caption: 'Role Selection — Sign up with Employee / HR / Admin'
+        }
+      ],
       tags: ['JavaScript', 'HTML & CSS', 'EmailJS', 'CRUD & CSV Export'],
-      problem: '[ ]',
       solution:
         'Built an employee directory and operations dashboard with department views, full CRUD for staff records, EmailJS OTP verification, Admin/HR/Employee roles, login history, search, filters, CSV export, and light/dark themes.',
-      role: '[ ]',
-      learned: '[ ]',
+      repo: 'https://github.com/srishtigoyal26/Staffroom',
       url: 'https://srishtigoyal26.github.io/Staffroom/'
     }
   };
@@ -420,12 +415,10 @@
   var caseModal = document.getElementById('caseStudyModal');
   var caseModalMeta = document.getElementById('caseModalMeta');
   var caseModalTitle = document.getElementById('caseModalTitle');
-  var caseModalImg = document.getElementById('caseModalImg');
+  var caseModalGallery = document.getElementById('caseModalGallery');
   var caseModalTags = document.getElementById('caseModalTags');
-  var caseModalProblem = document.getElementById('caseModalProblem');
   var caseModalSolution = document.getElementById('caseModalSolution');
-  var caseModalRole = document.getElementById('caseModalRole');
-  var caseModalLearned = document.getElementById('caseModalLearned');
+  var caseModalRepoLink = document.getElementById('caseModalRepoLink');
   var caseModalLiveLink = document.getElementById('caseModalLiveLink');
   var caseModalClose = document.getElementById('caseModalClose');
   var caseModalBackdrop = document.getElementById('caseModalBackdrop');
@@ -437,13 +430,28 @@
     lastFocusedBeforeCase = trigger || document.activeElement;
     caseModalMeta.textContent = data.meta;
     caseModalTitle.textContent = data.title;
-    caseModalImg.src = data.img;
-    caseModalImg.alt = data.alt;
-    caseModalProblem.textContent = data.problem;
     caseModalSolution.textContent = data.solution;
-    caseModalRole.textContent = data.role;
-    caseModalLearned.textContent = data.learned;
+    if (caseModalRepoLink) caseModalRepoLink.href = data.repo;
     caseModalLiveLink.href = data.url;
+
+    if (caseModalGallery) {
+      caseModalGallery.innerHTML = '';
+      data.shots.forEach(function (shot) {
+        var fig = document.createElement('figure');
+        fig.className = 'case-modal-shot';
+        var img = document.createElement('img');
+        img.src = shot.src;
+        img.alt = shot.alt;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        var cap = document.createElement('figcaption');
+        cap.textContent = shot.caption;
+        fig.appendChild(img);
+        fig.appendChild(cap);
+        caseModalGallery.appendChild(fig);
+      });
+    }
+
     caseModalTags.innerHTML = '';
     data.tags.forEach(function (t) {
       var li = document.createElement('li');
@@ -814,7 +822,6 @@
         submitBtn.disabled = false;
 
         if (formSuccess) {
-          // Re-trigger SVG check draw if submitted more than once
           var svgClone = formSuccess.querySelector('.success-check');
           if (svgClone) {
             svgClone.replaceWith(svgClone.cloneNode(true));
@@ -822,7 +829,8 @@
           formSuccess.hidden = false;
         }
         contactForm.reset();
-      }, prefersReducedMotion ? 10 : 480);
+        window.location.href = mailtoHref;
+      }, prefersReducedMotion ? 10 : 320);
     });
   }
 })();
