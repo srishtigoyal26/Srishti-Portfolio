@@ -531,12 +531,11 @@
   }
 
   /* ------------------------------------------------------------------------
-     9d. Vanilla Canvas Particles (Hero & Contact Only, 60fps Adaptive)
+     9d. Vanilla Canvas Particles (Full Viewport Background, 60fps Adaptive)
      ------------------------------------------------------------------------ */
-  function createParticleLayer(canvasId, sectionId) {
-    var canvas = document.getElementById(canvasId);
-    var section = document.getElementById(sectionId);
-    if (!canvas || !section || prefersReducedMotion) return;
+  function initBackgroundParticles() {
+    var canvas = document.getElementById('bgParticles');
+    if (!canvas || prefersReducedMotion) return;
 
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -544,7 +543,6 @@
     var width = 0;
     var height = 0;
     var particles = [];
-    var isVisible = false;
     var rafId = null;
     var drawLines = true;
     var mouse = { x: -9999, y: -9999, active: false };
@@ -556,7 +554,7 @@
     }
 
     function targetCount() {
-      return window.innerWidth >= 768 ? 48 : 20;
+      return window.innerWidth >= 768 ? 55 : 22;
     }
 
     function seedParticles(count) {
@@ -565,19 +563,18 @@
         particles.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.34,
-          vy: (Math.random() - 0.5) * 0.34,
-          r: 1 + Math.random() * 1.8,
+          vx: (Math.random() - 0.5) * 0.36,
+          vy: (Math.random() - 0.5) * 0.36,
+          r: 1.1 + Math.random() * 1.9,
           a: 0.25 + Math.random() * 0.15
         });
       }
     }
 
     function resizeCanvas() {
-      var rect = section.getBoundingClientRect();
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = Math.max(1, Math.floor(rect.width));
-      height = Math.max(1, Math.floor(rect.height));
+      width = Math.max(1, window.innerWidth);
+      height = Math.max(1, window.innerHeight);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -589,19 +586,22 @@
     }
 
     if (hasFinePointer) {
-      section.addEventListener('mousemove', function (e) {
-        var rect = section.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
-        mouse.active = true;
-      });
-      section.addEventListener('mouseleave', function () {
+      window.addEventListener(
+        'mousemove',
+        function (e) {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+          mouse.active = true;
+        },
+        { passive: true }
+      );
+      document.addEventListener('mouseleave', function () {
         mouse.active = false;
       });
     }
 
     function step(now) {
-      if (!isVisible || document.hidden) {
+      if (document.hidden) {
         rafId = null;
         return;
       }
@@ -610,7 +610,7 @@
         var dt = now - lastFrameTime;
         if (dt > 32) {
           slowFrameCount++;
-          if (slowFrameCount > 24 && particles.length > 14) {
+          if (slowFrameCount > 24 && particles.length > 16) {
             particles = particles.slice(0, Math.ceil(particles.length * 0.6));
             drawLines = false;
             effectsThrottled = true;
@@ -624,7 +624,7 @@
 
       ctx.clearRect(0, 0, width, height);
       var rgb = getAccentRgb();
-      var maxDist = 112;
+      var maxDist = 120;
 
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
@@ -633,9 +633,9 @@
           var dx = p.x - mouse.x;
           var dy = p.y - mouse.y;
           var d2 = dx * dx + dy * dy;
-          if (d2 > 1 && d2 < 110 * 110) {
+          if (d2 > 1 && d2 < 115 * 115) {
             var d = Math.sqrt(d2);
-            var push = (110 - d) / 110 * 0.45;
+            var push = ((115 - d) / 115) * 0.45;
             p.x += (dx / d) * push;
             p.y += (dy / d) * push;
           }
@@ -677,7 +677,7 @@
     }
 
     function startLoop() {
-      if (!rafId && isVisible && !document.hidden) {
+      if (!rafId && !document.hidden) {
         lastFrameTime = 0;
         rafId = window.requestAnimationFrame(step);
       }
@@ -692,36 +692,18 @@
 
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
-
-    if ('IntersectionObserver' in window) {
-      var obs = new IntersectionObserver(
-        function (entries) {
-          isVisible = Boolean(entries[0] && entries[0].isIntersecting);
-          if (isVisible) {
-            startLoop();
-          } else {
-            stopLoop();
-          }
-        },
-        { threshold: 0.01 }
-      );
-      obs.observe(section);
-    } else {
-      isVisible = true;
-      startLoop();
-    }
+    startLoop();
 
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) {
         stopLoop();
-      } else if (isVisible) {
+      } else {
         startLoop();
       }
     });
   }
 
-  createParticleLayer('heroParticles', 'top');
-  createParticleLayer('contactParticles', 'contact');
+  initBackgroundParticles();
 
   /* ------------------------------------------------------------------------
      10. Contact Form (Validation, Loading, Animated SVG Success Check)

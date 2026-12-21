@@ -135,6 +135,22 @@ a {
   pointer-events: none;
 }
 
+/* Global subtle particles behind all sections */
+.bg-particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
 /* Tactile fine paper grain */
 .paper-grain {
   position: fixed;
@@ -493,6 +509,8 @@ html[data-theme="dark"] .icon-moon {
    ========================================================================== */
 
 .hero {
+  position: relative;
+  overflow: hidden;
   padding: 40px 0 0;
 }
 
@@ -502,13 +520,8 @@ html[data-theme="dark"] .icon-moon {
   }
 }
 
-.has-particles {
-  position: relative;
-  overflow: hidden;
-}
-
-.has-particles > .container,
-.has-particles > .marquee-band {
+.hero > .container,
+.hero > .marquee-band {
   position: relative;
   z-index: 1;
 }
@@ -812,34 +825,45 @@ html[data-theme="dark"] .icon-moon {
   color: var(--accent);
 }
 
-.photo-placeholder-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+.snapshot-stack {
+  display: grid;
   gap: 10px;
-  aspect-ratio: 4 / 3;
-  padding: 24px;
+}
+
+.snapshot-item {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 12px 14px;
   border-radius: var(--radius-md);
   background-color: var(--surface-subtle);
-  border: 1px dashed var(--border-strong);
-  text-align: center;
-  color: var(--text-muted);
+  border: 1px solid var(--border);
 }
 
-.photo-placeholder-box svg {
+.snapshot-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--accent-soft);
   color: var(--accent);
+  display: grid;
+  place-items: center;
 }
 
-.photo-placeholder-title {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
+.snapshot-title {
+  display: block;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--text);
+  margin-bottom: 2px;
 }
 
-.photo-placeholder-sub {
+.snapshot-desc {
+  display: block;
   font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--text-muted);
 }
 
 .bento-tracks {
@@ -971,10 +995,14 @@ html[data-theme="dark"] .icon-moon {
 }
 
 .section--tinted {
-  background-color: var(--surface-subtle);
+  background-color: rgba(243, 236, 231, 0.55);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   transition: background-color 350ms var(--ease), border-color 350ms var(--ease);
+}
+
+html[data-theme="dark"] .section--tinted {
+  background-color: rgba(40, 36, 32, 0.55);
 }
 
 .section-head {
@@ -2346,6 +2374,7 @@ html[data-theme="dark"] .icon-moon {
     stroke-dashoffset: 0 !important;
   }
 
+  .bg-particles,
   .section-particles,
   .project-block::before {
     display: none !important;
