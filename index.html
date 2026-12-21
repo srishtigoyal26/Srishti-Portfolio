@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Srishti Goyal — Web Development &amp; Data Analytics</title>
+  <meta name="description" content="Portfolio of Srishti Goyal — B.Tech CSE '27 undergraduate in Delhi building full-stack web applications and clear data analytics dashboards.">
+  <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF7F2' stroke='%23E5DFD5' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%231F1D1A' font-family='Georgia,serif' font-weight='700' font-size='26'%3ESG%3C/text%3E%3Ccircle cx='49' cy='45' r='3.5' fill='%23B4461F'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      document.documentElement.classList.add('js-ready');
+      try {
+        var saved = localStorage.getItem('srishti-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Floating Pill Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-shell">
+      <div class="header-inner">
+        <a href="#top" class="brand" aria-label="Srishti Goyal home">
+          <span class="brand-monogram" aria-hidden="true">SG</span>
+          <span>Srishti<span class="brand-dot" aria-hidden="true">.</span></span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary navigation">
+          <ul class="nav-list" id="navList">
+            <li><a href="#work" class="nav-link" data-section="work">Work</a></li>
+            <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+            <li><a href="#journey" class="nav-link" data-section="journey">Journey</a></li>
+            <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+            <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+          </ul>
+          <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        </nav>
+
+        <div class="header-actions">
+          <a href="Srishti_Goyal_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-ghost-sm">
+            Resume
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch color theme" aria-pressed="false">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"/>
+              <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path class="menu-line menu-line-top" d="M3 6h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path class="menu-line menu-line-mid" d="M3 10h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path class="menu-line menu-line-bot" d="M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-nav" id="mobileNav" hidden>
+        <nav aria-label="Mobile navigation">
+          <a href="#work" class="mobile-nav-link">Work</a>
+          <a href="#about" class="mobile-nav-link">About</a>
+          <a href="#journey" class="mobile-nav-link">Journey</a>
+          <a href="#skills" class="mobile-nav-link">Skills</a>
+          <a href="#contact" class="mobile-nav-link">Contact</a>
+          <a href="Srishti_Goyal_Resume.pdf" target="_blank" rel="noopener noreferrer" class="mobile-nav-link mobile-nav-resume">Resume (PDF)</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero (Editorial Asymmetric + Interactive Bento Identity Stack) -->
+    <section class="hero has-particles" id="top">
+      <div class="hero-arch-grid" aria-hidden="true"></div>
+      <canvas class="section-particles" id="heroParticles" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-top-row hero-reveal-item">
+            <span class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Open to 2027 entry-level roles</span>
+            </span>
+            <p class="learning-note">
+              <span>Currently learning: <code>[ ]</code></span>
+            </p>
+          </div>
+
+          <h1 class="hero-title hero-reveal-name">
+            <span class="hero-greeting-line"><span id="timeGreeting">Hi</span>, I’m</span>
+            <span class="name-signature">
+              Srishti Goyal
+              <svg class="signature-underline" viewBox="0 0 290 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path class="signature-path" d="M3 12.5C58 5.2 142 3.8 287 9.4C244 12.2 184 14.1 116 14.8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </h1>
+
+          <p class="hero-focus hero-reveal-item">
+            <span>Focused on</span>
+            <span class="role-rotator" id="roleRotator" aria-live="polite">
+              <span class="role-word is-active">Web Development</span>
+              <span class="role-word">Data Analytics</span>
+            </span>
+          </p>
+
+          <p class="hero-lead hero-reveal-item">
+            I study Computer Science at Gateway Institute of Engineering and Technology in Sonipat. I build full-stack web apps that stay easy to use, and turn raw spreadsheets into clear Tableau and Excel reports.
+          </p>
+
+          <div class="hero-actions hero-reveal-item">
+            <a href="#work" class="btn-primary">
+              Explore my work
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8h9m0 0L9 4.5M12.5 8L9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="Srishti_Goyal_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              Download resume
+            </a>
+          </div>
+
+          <div class="hero-meta hero-reveal-item">
+            <div class="copy-chip">
+              <span class="copy-chip-label">srishtigoyal60@gmail.com</span>
+              <button type="button" class="copy-btn" data-copy="srishtigoyal60@gmail.com" aria-label="Copy email address">
+                <svg class="copy-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                  <path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" stroke="currentColor" stroke-width="1.4"/>
+                </svg>
+                <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path class="check-path" d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="copy-text">Copy</span>
+              </button>
+            </div>
+
+            <div class="hero-links">
+              <a href="https://github.com/srishtigoyal26" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
+              <span class="sep" aria-hidden="true">/</span>
+              <a href="https://www.linkedin.com/in/srishti-goyal-4a10182b1" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Interactive Bento Visual (3D Tilt on Desktop) -->
+        <div class="hero-visual">
+          <figure class="portrait-frame hero-bento-card" id="portraitFrame">
+            <div class="bento-identity-header">
+              <span class="bento-eyebrow">PROFILE · 2023–2027</span>
+              <span class="bento-location">Narela, Delhi</span>
+            </div>
+
+            <div class="bento-portrait-stage">
+              <div class="editorial-seal" aria-hidden="true">
+                <svg class="seal-ring" viewBox="0 0 140 140" fill="none">
+                  <circle cx="70" cy="70" r="64" stroke="currentColor" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="4 5"/>
+                  <circle cx="70" cy="70" r="48" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"/>
+                </svg>
+                <span class="seal-initials">SG</span>
+              </div>
+
+              <div class="bento-mini-metrics">
+                <div class="mini-metric">
+                  <span class="mini-metric-label">Degree</span>
+                  <strong class="mini-metric-val">B.Tech CSE</strong>
+                  <span class="mini-metric-sub">CGPA 7.44 · GIET</span>
+                </div>
+                <div class="mini-metric">
+                  <span class="mini-metric-label">Simulation</span>
+                  <strong class="mini-metric-val">Deloitte</strong>
+                  <span class="mini-metric-sub">Tableau &amp; Excel</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bento-tracks">
+              <div class="track-pill">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5M9 3l-2 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>FastAPI · JS · SQL</span>
+              </div>
+              <div class="track-pill">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2.5 13.5h11M4 11V7.5M8 11V4M12 11V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span>Tableau · Power BI</span>
+              </div>
+            </div>
+
+            <figcaption class="hand-note hand-note--portrait">B.Tech CSE '27 · Delhi</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Subtle Editorial Capability Ticker -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Python &amp; FastAPI</span><span class="marquee-dot">·</span>
+          <span>JavaScript</span><span class="marquee-dot">·</span>
+          <span>Tableau Dashboards</span><span class="marquee-dot">·</span>
+          <span>Power BI</span><span class="marquee-dot">·</span>
+          <span>Java &amp; C++ DSA</span><span class="marquee-dot">·</span>
+          <span>SQLite &amp; PostgreSQL</span><span class="marquee-dot">·</span>
+          <span>Excel Analysis</span><span class="marquee-dot">·</span>
+          <span>Python &amp; FastAPI</span><span class="marquee-dot">·</span>
+          <span>JavaScript</span><span class="marquee-dot">·</span>
+          <span>Tableau Dashboards</span><span class="marquee-dot">·</span>
+          <span>Power BI</span><span class="marquee-dot">·</span>
+          <span>Java &amp; C++ DSA</span><span class="marquee-dot">·</span>
+          <span>SQLite &amp; PostgreSQL</span><span class="marquee-dot">·</span>
+          <span>Excel Analysis</span><span class="marquee-dot">·</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Projects (Elevated Pedestal Stage + Alternating Split) -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Selected Work</p>
+            <h2 class="section-title">Two projects built from scratch</h2>
+          </div>
+          <p class="hand-note hand-note--work">real deployments, not mockups</p>
+        </div>
+
+        <div class="projects-stack">
+          <!-- Project 1: Stage Left / Write-up Right -->
+          <article class="project-block reveal">
+            <div class="project-stage">
+              <a href="https://srishtigoyal26.github.io/Ai-smart-Agriculture-Assistant/" target="_blank" rel="noopener noreferrer" class="project-media" aria-label="Open AI Smart Agriculture Assistant live site">
+                <div class="browser-chrome" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <span class="browser-url">srishtigoyal26.github.io/Ai-smart-Agriculture-Assistant</span>
+                </div>
+                <div class="project-img-wrap">
+                  <img src="assets/projects/agri-assistant.png" alt="Live telemetry and farm IoT dashboard of AI Smart Agriculture Assistant" loading="lazy" width="1280" height="800">
+                </div>
+              </a>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">01 · FULL-STACK &amp; AI</span>
+                <span class="project-date">November 2026</span>
+              </div>
+              <h3 class="project-title">AI Smart Agriculture Assistant</h3>
+              <p class="project-desc">
+                I built a full-stack precision farming platform with crop recommendation, plant disease scanning, irrigation controls, and a farm marketplace. It pulls live Open-Meteo weather data, runs vision AI diagnostics, supports English, Hindi, and Punjabi, and protects admin routes with hashed passwords and TOTP two-factor login.
+              </p>
+
+              <ul class="tag-row" aria-label="Technologies used">
+                <li>Python (FastAPI)</li>
+                <li>JavaScript</li>
+                <li>HTML &amp; CSS</li>
+                <li>SQLite / PostgreSQL</li>
+                <li>Open-Meteo API</li>
+              </ul>
+
+              <dl class="project-reflections">
+                <div class="reflection-item">
+                  <dt>Why I built it</dt>
+                  <dd>[ ]</dd>
+                </div>
+                <div class="reflection-item">
+                  <dt>What was hard</dt>
+                  <dd>[ ]</dd>
+                </div>
+                <div class="reflection-item">
+                  <dt>What I learned</dt>
+                  <dd>[ ]</dd>
+                </div>
+              </dl>
+
+              <div class="project-actions">
+                <button type="button" class="btn-secondary case-study-btn" data-case-study="agri">
+                  Read case study
+                </button>
+                <a href="https://srishtigoyal26.github.io/Ai-smart-Agriculture-Assistant/" target="_blank" rel="noopener noreferrer" class="project-link">
+                  Visit live site
+                  <svg class="arrow-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8h9m0 0L9 4.5M12.5 8L9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Write-up Left / Stage Right -->
+          <article class="project-block project-block--reverse reveal">
+            <div class="project-stage">
+              <a href="https://srishtigoyal26.github.io/Staffroom/" target="_blank" rel="noopener noreferrer" class="project-media" aria-label="Open Staff Room Employee Management System live site">
+                <div class="browser-chrome" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <span class="browser-url">srishtigoyal26.github.io/Staffroom</span>
+                </div>
+                <div class="project-img-wrap">
+                  <img src="assets/projects/staffroom.png" alt="Authentication and sign-in screen of Staff Room Employee Management System" loading="lazy" width="1280" height="800">
+                </div>
+              </a>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">02 · OPERATIONS WEB APP</span>
+                <span class="project-date">November 2026</span>
+              </div>
+              <h3 class="project-title">Staff Room — Employee Management System</h3>
+              <p class="project-desc">
+                I created an employee directory and operations tool with department views and full CRUD for staff records. It includes EmailJS OTP verification, separate Admin, HR, and Employee roles, login history tracking, instant search and filters, CSV export, and light/dark themes with local data persistence.
+              </p>
+
+              <ul class="tag-row" aria-label="Technologies used">
+                <li>JavaScript</li>
+                <li>HTML &amp; CSS</li>
+                <li>EmailJS</li>
+                <li>CRUD &amp; CSV Export</li>
+              </ul>
+
+              <dl class="project-reflections">
+                <div class="reflection-item">
+                  <dt>Why I built it</dt>
+                  <dd>[ ]</dd>
+                </div>
+                <div class="reflection-item">
+                  <dt>What was hard</dt>
+                  <dd>[ ]</dd>
+                </div>
+                <div class="reflection-item">
+                  <dt>What I learned</dt>
+                  <dd>[ ]</dd>
+                </div>
+              </dl>
+
+              <div class="project-actions">
+                <button type="button" class="btn-secondary case-study-btn" data-case-study="staffroom">
+                  Read case study
+                </button>
+                <a href="https://srishtigoyal26.github.io/Staffroom/" target="_blank" rel="noopener noreferrer" class="project-link">
+                  Visit live site
+                  <svg class="arrow-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8h9m0 0L9 4.5M12.5 8L9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. About & Deloitte Bento Showcase -->
+    <section class="section section--tinted" id="about">
+      <div class="container">
+        <div class="bento-about-grid">
+          <div class="bento-card bento-card--narrative reveal">
+            <p class="eyebrow">About</p>
+            <h2 class="section-title">Between code and clarity</h2>
+            <p class="bento-lead">
+              I like problems where software and numbers meet. One day that means wiring up role-based forms and APIs in JavaScript and FastAPI; the next day it means classifying spreadsheets in Excel and building a clean Tableau view so the pattern stands out.
+            </p>
+            <p class="bento-copy">
+              I’m pursuing my B.Tech in Computer Science and Engineering (2023–2027) at Gateway Institute of Engineering and Technology with a 7.44 CGPA, alongside regular DSA practice in Java and C++.
+            </p>
+
+            <div class="bento-highlights">
+              <div class="highlight-stat">
+                <span class="highlight-num">7.44</span>
+                <span class="highlight-label">B.Tech CSE CGPA</span>
+              </div>
+              <div class="highlight-stat">
+                <span class="highlight-num">2</span>
+                <span class="highlight-label">Live Web Deployments</span>
+              </div>
+              <div class="highlight-stat">
+                <span class="highlight-num">6</span>
+                <span class="highlight-label">Completed Credentials</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="bento-card bento-card--deloitte reveal" aria-label="Deloitte Data Analytics simulation">
+            <div class="experience-top">
+              <div>
+                <span class="experience-kicker">Job Simulation · Forage</span>
+                <h3 class="experience-role">Deloitte Australia — Data Analytics</h3>
+              </div>
+              <span class="experience-date">Nov 27, 2026</span>
+            </div>
+
+            <div class="deloitte-preview-row">
+              <ul class="experience-list">
+                <li>Completed practical tasks in data analysis and forensic technology.</li>
+                <li>Built an interactive data dashboard in Tableau to surface key patterns.</li>
+                <li>Classified raw records in Microsoft Excel to draw clear business conclusions.</li>
+              </ul>
+              <button type="button" class="deloitte-cert-thumb" data-cert-src="assets/certificates/deloitte-data-analytics.png" data-cert-title="Deloitte Australia — Data Analytics Job Simulation" aria-label="Preview Deloitte certificate">
+                <img src="assets/certificates/deloitte-data-analytics.png" alt="Deloitte Data Analytics Job Simulation certificate" loading="lazy" width="320" height="236">
+              </button>
+            </div>
+
+            <div class="experience-footer">
+              <span class="verify-code">Verification: 6b08198c6fecd245ad745911</span>
+              <button type="button" class="cert-preview-btn" data-cert-src="assets/certificates/deloitte-data-analytics.png" data-cert-title="Deloitte Australia — Data Analytics Job Simulation">
+                Inspect certificate
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Education & Certifications Timeline -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Education &amp; Certifications</p>
+            <h2 class="section-title">How I got here</h2>
+          </div>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <svg class="timeline-track" id="timelineTrack" viewBox="0 0 4 1000" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="2" y1="0" x2="2" y2="1000" class="timeline-line-bg"/>
+            <line x1="2" y1="0" x2="2" y2="1000" class="timeline-line-fill" id="timelineLineFill"/>
+          </svg>
+
+          <ol class="timeline-list">
+            <li class="timeline-item timeline-item--edu reveal">
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-date">2023 – 2027</div>
+              <div class="timeline-card">
+                <div class="timeline-card-head">
+                  <h3>B.Tech — Computer Science &amp; Engineering</h3>
+                  <span class="timeline-badge">CGPA: 7.44</span>
+                </div>
+                <p class="timeline-org">Gateway Institute of Engineering and Technology · Sonipat, Haryana</p>
+              </div>
+            </li>
+
+            <li class="timeline-item reveal">
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-date">Dec 15, 2026</div>
+              <div class="timeline-card">
+                <div class="timeline-card-head">
+                  <h3>3-Days Employability Enhancement Certificate</h3>
+                </div>
+                <p class="timeline-org">MyAnatomy</p>
+              </div>
+            </li>
+
+            <li class="timeline-item reveal">
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-date">Nov 27, 2026</div>
+              <div class="timeline-card timeline-card--with-thumb">
+                <div>
+                  <div class="timeline-card-head">
+                    <h3>Data Analytics Job Simulation</h3>
+                  </div>
+                  <p class="timeline-org">Deloitte Australia (Forage) · Data analysis &amp; forensic technology</p>
+                  <button type="button" class="cert-preview-btn" data-cert-src="assets/certificates/deloitte-data-analytics.png" data-cert-title="Deloitte Australia — Data Analytics Job Simulation">
+                    Inspect certificate
+                  </button>
+                </div>
+                <button type="button" class="cert-thumb-btn" data-cert-src="assets/certificates/deloitte-data-analytics.png" data-cert-title="Deloitte Australia — Data Analytics Job Simulation" aria-label="Preview Deloitte Data Analytics certificate">
+                  <img src="assets/certificates/deloitte-data-analytics.png" alt="Deloitte Data Analytics certificate thumbnail" loading="lazy" width="240" height="170">
+                </button>
+              </div>
+            </li>
+
+            <li class="timeline-item reveal">
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-date">Oct 11, 2026</div>
+              <div class="timeline-card timeline-card--with-thumb">
+                <div>
+                  <div class="timeline-card-head">
+                    <h3>Alpha — DSA with Java</h3>
+                  </div>
+                  <p class="timeline-org">Apna College · ID: 69ec92d242f4f88fb80d45d4</p>
+                  <button type="button" class="cert-preview-btn" data-cert-src="assets/certificates/apna-college-dsa-java.jpg" data-cert-title="Apna College — Alpha (DSA with Java)">
+                    Inspect certificate
+                  </button>
+                </div>
+                <button type="button" class="cert-thumb-btn" data-cert-src="assets/certificates/apna-college-dsa-java.jpg" data-cert-title="Apna College — Alpha (DSA with Java)" aria-label="Preview DSA with Java certificate">
+                  <img src="assets/certificates/apna-college-dsa-java.jpg" alt="Apna College DSA with Java certificate thumbnail" loading="lazy" width="240" height="170">
+                </button>
+              </div>
+            </li>
+
+            <li class="timeline-item reveal">
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-date">Sep 19, 2026</div>
+              <div class="timeline-card timeline-card--with-thumb">
+                <div>
+                  <div class="timeline-card-head">
+                    <h3>DSA with C++</h3>
+                  </div>
+                  <p class="timeline-org">Apna College · ID: 693ab1fcc4c3c303ed0a7f36</p>
+                  <button type="button" class="cert-preview-btn" data-cert-src="assets/certificates/apna-college-dsa-cpp.jpg" data-cert-title="Apna College — C++ DSA">
+                    Inspect certificate
+                  </button>
+                </div>
+                <button type="button" class="cert-thumb-btn" data-cert-src="assets/certificates/apna-college-dsa-cpp.jpg" data-cert-title="Apna College — C++ DSA" aria-label="Preview C++ DSA certificate">
+                  <img src="assets/certificates/apna-college-dsa-cpp.jpg" alt="Apna College C++ DSA certificate thumbnail" loading="lazy" width="240" height="170">
+                </button>
+              </div>
+            </li>
+
+            <li class="timeline-item reveal">
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-date">Aug 17, 2026</div>
+              <div class="timeline-card">
+                <div class="timeline-card-head">
+                  <h3>Full Stack Java Development</h3>
+                </div>
+                <p class="timeline-org">Simplilearn SkillUp</p>
+              </div>
+            </li>
+
+            <li class="timeline-item reveal">
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-date">Mar 9, 2026</div>
+              <div class="timeline-card timeline-card--with-thumb">
+                <div>
+                  <div class="timeline-card-head">
+                    <h3>Delta — Full Stack Web Development</h3>
+                  </div>
+                  <p class="timeline-org">Apna College · ID: 69ec926cae9bcb4eab0cfcc6</p>
+                  <button type="button" class="cert-preview-btn" data-cert-src="assets/certificates/apna-college-web-dev.jpg" data-cert-title="Apna College — Delta (Full Stack Web Development)">
+                    Inspect certificate
+                  </button>
+                </div>
+                <button type="button" class="cert-thumb-btn" data-cert-src="assets/certificates/apna-college-web-dev.jpg" data-cert-title="Apna College — Delta (Full Stack Web Development)" aria-label="Preview Full Stack Web Development certificate">
+                  <img src="assets/certificates/apna-college-web-dev.jpg" alt="Apna College Full Stack Web Development certificate thumbnail" loading="lazy" width="240" height="170">
+                </button>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Skills (Filterable Capabilities Matrix) -->
+    <section class="section section--tinted" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Capabilities</p>
+            <h2 class="section-title">Tools &amp; fundamentals</h2>
+          </div>
+
+          <div class="skill-filters" role="tablist" aria-label="Filter skills by category">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-skill-filter="all">All</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="web">Web Dev</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="data">Data &amp; BI</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="cs">Core CS &amp; Tools</button>
+          </div>
+        </div>
+
+        <div class="skills-index" id="skillsIndex">
+          <div class="skill-row reveal" data-skill-group="cs">
+            <h3 class="skill-group-title">Programming &amp; Core CS</h3>
+            <ul class="skill-chips">
+              <li class="skill-chip">Java</li>
+              <li class="skill-chip">Python</li>
+              <li class="skill-chip">C++</li>
+              <li class="skill-chip">SQL</li>
+              <li class="skill-chip">Data Structures &amp; Algorithms</li>
+              <li class="skill-chip">OOPs</li>
+            </ul>
+          </div>
+
+          <div class="skill-row reveal" data-skill-group="web">
+            <h3 class="skill-group-title">Web Development</h3>
+            <ul class="skill-chips">
+              <li class="skill-chip">HTML</li>
+              <li class="skill-chip">CSS</li>
+              <li class="skill-chip">JavaScript</li>
+              <li class="skill-chip">FastAPI</li>
+              <li class="skill-chip">CRUD Operations</li>
+              <li class="skill-chip">SQLite / PostgreSQL</li>
+              <li class="skill-chip">EmailJS</li>
+            </ul>
+          </div>
+
+          <div class="skill-row reveal" data-skill-group="data">
+            <h3 class="skill-group-title">Data Analytics &amp; BI</h3>
+            <ul class="skill-chips">
+              <li class="skill-chip">Tableau</li>
+              <li class="skill-chip">Power BI</li>
+              <li class="skill-chip">MS Excel</li>
+              <li class="skill-chip">Data Analysis</li>
+              <li class="skill-chip">MS Word &amp; PowerPoint</li>
+            </ul>
+          </div>
+
+          <div class="skill-row reveal" data-skill-group="cs">
+            <h3 class="skill-group-title">Developer Tools</h3>
+            <ul class="skill-chips">
+              <li class="skill-chip">Git</li>
+              <li class="skill-chip">GitHub</li>
+              <li class="skill-chip">VS Code</li>
+              <li class="skill-chip">Visual Studio 2022</li>
+            </ul>
+          </div>
+
+          <div class="skill-row reveal" data-skill-group="all-only">
+            <h3 class="skill-group-title">How I Work</h3>
+            <ul class="skill-chips">
+              <li class="skill-chip">Problem Solving</li>
+              <li class="skill-chip">Quick Learner</li>
+              <li class="skill-chip">Team Player</li>
+              <li class="skill-chip">Hardworking</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact (Asymmetric Details + Form with Light Particles) -->
+    <section class="section has-particles" id="contact">
+      <canvas class="section-particles" id="contactParticles" aria-hidden="true"></canvas>
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <p class="eyebrow">Get in touch</p>
+          <h2 class="section-title">Let’s talk</h2>
+          <p class="hand-note hand-note--contact">always open to a good chat</p>
+          <p class="contact-lead">
+            I’m looking for entry-level roles or internships in Web Development and Data Analytics. If you think I’d be a good fit for your team, drop me a line.
+          </p>
+
+          <div class="contact-methods">
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">Email</span>
+                <a href="mailto:srishtigoyal60@gmail.com" class="contact-value">srishtigoyal60@gmail.com</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="srishtigoyal60@gmail.com" aria-label="Copy email address">
+                <svg class="copy-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                  <path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" stroke="currentColor" stroke-width="1.4"/>
+                </svg>
+                <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path class="check-path" d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="copy-text">Copy</span>
+              </button>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">Phone</span>
+                <span class="contact-value">91 88xxxxxxxx</span>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">Location</span>
+                <span class="contact-value">Narela, Delhi, India</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-socials">
+            <a href="https://github.com/srishtigoyal26" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub</a>
+            <a href="https://www.linkedin.com/in/srishti-goyal-4a10182b1" target="_blank" rel="noopener noreferrer" class="btn-secondary">LinkedIn</a>
+            <a href="Srishti_Goyal_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary">Resume PDF</a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal">
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-field">
+              <label for="contactName">Name</label>
+              <input type="text" id="contactName" name="name" autocomplete="name" placeholder="Your name" required>
+              <p class="field-error" id="errorName" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" name="email" autocomplete="email" placeholder="you@company.com" required>
+              <p class="field-error" id="errorEmail" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="contactTopic">What’s this about?</label>
+              <select id="contactTopic" name="topic">
+                <option value="Entry-level Web Development">Entry-level Web Development</option>
+                <option value="Data Analytics Opportunity">Data Analytics Opportunity</option>
+                <option value="Project Collaboration">Project Collaboration</option>
+                <option value="General Hello">General Hello</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" rows="4" placeholder="Tell me about the role or project..." required></textarea>
+              <p class="field-error" id="errorMessage" aria-live="polite"></p>
+            </div>
+
+            <div class="form-banner-error" id="formBannerError" role="alert" hidden>
+              Please fix the highlighted fields above before sending.
+            </div>
+
+            <button type="submit" class="btn-primary btn-submit" id="submitBtn">
+              <span class="btn-label">Send message</span>
+              <svg class="btn-spinner" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.25" stroke-width="2.5"/>
+                <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+
+            <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
+              <svg class="success-check" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <circle class="success-circle" cx="14" cy="14" r="12" stroke="currentColor" stroke-width="2"/>
+                <path class="success-tick" d="M8.5 14.5L12.2 18.2L19.5 10.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <p class="success-title">Message prepared</p>
+                <p class="success-desc">Your email draft is ready. <a href="mailto:srishtigoyal60@gmail.com" id="mailtoFallbackLink">Open in your email app</a> or send another note.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Signature Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-signature-row">
+        <p class="footer-wordmark">Srishti Goyal<span class="brand-dot" aria-hidden="true">.</span></p>
+        <a href="#top" class="btn-ghost-sm">Back to top ↑</a>
+      </div>
+      <div class="footer-inner">
+        <p>B.Tech CSE '27 · Narela, Delhi, India</p>
+        <div class="footer-links">
+          <a href="https://github.com/srishtigoyal26" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/srishti-goyal-4a10182b1" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="Srishti_Goyal_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Certificate Lightbox Modal -->
+  <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" hidden>
+    <div class="cert-modal-backdrop" id="certModalBackdrop"></div>
+    <div class="cert-modal-panel">
+      <div class="cert-modal-head">
+        <h3 id="certModalTitle">Certificate</h3>
+        <button type="button" class="cert-modal-close" id="certModalClose" aria-label="Close certificate preview">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="cert-modal-body">
+        <img id="certModalImg" src="" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- Case Study Modal -->
+  <div class="cert-modal case-modal" id="caseStudyModal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle" hidden>
+    <div class="cert-modal-backdrop" id="caseModalBackdrop"></div>
+    <div class="cert-modal-panel case-modal-panel">
+      <div class="cert-modal-head">
+        <div>
+          <span class="case-modal-kicker" id="caseModalMeta">Case Study</span>
+          <h3 id="caseModalTitle">Project Title</h3>
+        </div>
+        <button type="button" class="cert-modal-close" id="caseModalClose" aria-label="Close case study">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="case-modal-body">
+        <div class="case-modal-shot">
+          <img id="caseModalImg" src="" alt="">
+        </div>
+
+        <ul class="tag-row" id="caseModalTags"></ul>
+
+        <dl class="case-study-grid">
+          <div class="case-study-block">
+            <dt>Problem</dt>
+            <dd id="caseModalProblem">[ ]</dd>
+          </div>
+          <div class="case-study-block">
+            <dt>Solution</dt>
+            <dd id="caseModalSolution"></dd>
+          </div>
+          <div class="case-study-block">
+            <dt>My role</dt>
+            <dd id="caseModalRole">[ ]</dd>
+          </div>
+          <div class="case-study-block">
+            <dt>What I learned</dt>
+            <dd id="caseModalLearned">[ ]</dd>
+          </div>
+        </dl>
+
+        <div class="case-modal-actions">
+          <a id="caseModalLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Visit live site
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
